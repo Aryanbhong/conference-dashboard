@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* Jade Pebble Morning palette */
+:root {
+  --jade-primary: #404E3B;
+  --jade-sage: #7B9669;
+  --jade-blue-gray: #6C8480;
+  --jade-light-sage: #BAC8B1;
+  --jade-page: #E6E6E6;
+  --jade-white: #FFFFFF;
+  --jade-body: #1F261D;
+  --jade-muted: #596354;
+  --jade-line: #C7D0C1;
+  --jade-panel: #F1F3EF;
+  --jade-soft: #E9EEE6;
+  --jade-overlay: #172018;
+  --jade-primary-hover: #303C2D;
+}
+
+@theme inline {
+  --color-primary: var(--jade-primary);
+  --color-primary-hover: var(--jade-primary-hover);
+  --color-primary-foreground: var(--jade-white);
+  --color-surface: var(--jade-white);
+  --color-sage: var(--jade-sage);
+  --color-bluegray: var(--jade-blue-gray);
+  --color-lightsage: var(--jade-light-sage);
+  --color-page: var(--jade-page);
+  --color-body: var(--jade-body);
+  --color-heading: var(--jade-primary);
+  --color-muted: var(--jade-muted);
+  --color-line: var(--jade-line);
+  --color-panel: var(--jade-panel);
+  --color-soft: var(--jade-soft);
+  --color-offwhite: #F4F6F2;
+  --color-overlay: var(--jade-overlay);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--jade-page);
+  color: var(--jade-body);
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--jade-sage);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--jade-white);
+  background: var(--jade-primary);
+}
+
+/* Full-width, dark glass login treatment */
+.login-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 15%, rgb(186 200 177 / 24%), transparent 30%),
+    radial-gradient(circle at 88% 82%, rgb(108 132 128 / 34%), transparent 32%),
+    linear-gradient(135deg, #263326 0%, var(--jade-primary) 48%, #24342D 100%);
+}
+
+.login-shell::before,
+.login-shell::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.login-shell::before {
+  width: 34rem;
+  height: 34rem;
+  top: -18rem;
+  right: -8rem;
+}
+
+.login-shell::after {
+  width: 28rem;
+  height: 28rem;
+  bottom: -17rem;
+  left: -8rem;
+}
+
+.login-glass {
+  position: relative;
+  background: linear-gradient(135deg, rgb(255 255 255 / 13%), rgb(255 255 255 / 5%));
+  border-color: rgb(255 255 255 / 22%);
+  box-shadow: 0 30px 90px rgb(10 20 12 / 38%), inset 0 1px 0 rgb(255 255 255 / 18%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.login-mark {
+  color: var(--jade-primary);
+  background: linear-gradient(145deg, var(--jade-light-sage), var(--jade-sage));
+  box-shadow: 0 12px 30px rgb(10 20 12 / 30%), inset 0 1px 0 rgb(255 255 255 / 60%);
+}
+
+.login-input {
+  color: var(--jade-body);
+  background: rgb(255 255 255 / 96%);
+  border-color: rgb(255 255 255 / 55%);
+}
+
+.login-input::placeholder {
+  color: #667061;
+}
+
+.login-input:focus {
+  border-color: var(--jade-light-sage);
+  box-shadow: 0 0 0 4px rgb(186 200 177 / 24%);
+}
+
+.login-submit {
+  color: var(--jade-white);
+  background: linear-gradient(135deg, var(--jade-sage), var(--jade-primary));
+  border: 1px solid rgb(255 255 255 / 18%);
+}
+
+.login-submit:hover {
+  background: linear-gradient(135deg, #8DA77C, var(--jade-primary-hover));
+  box-shadow: 0 12px 28px rgb(10 20 12 / 28%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
